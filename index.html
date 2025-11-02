@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UV Asesorías y Gestión Inmobiliaria — Puerto Montt</title>
+  <meta name="description" content="UV Asesorías y Gestión Inmobiliaria en Puerto Montt — Compra, venta, arriendo y administración de propiedades en la Región de Los Lagos."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    :root{
+      --ink:#0a0a0a;          /* negro principal */
+      --ink-2:#121212;        /* negro suave */
+      --ink-3:#1a1a1a;        /* gris muy oscuro */
+      --gold:#c8a04f;         /* dorado principal */
+      --gold-2:#e0c071;       /* dorado claro */
+      --white:#f5f5f5;        /* blanco cálido */
+      --muted:#9a9a9a;        /* gris texto secundario */
+      --shadow:0 18px 60px -20px rgba(0,0,0,.6);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:var(--white);font-family:Poppins,ui-sans-serif,system-ui;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Utilidades */
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .grid{display:grid;gap:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer;transition:.25s ease}
+    .btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));color:#121212;background-size:200% 100%}
+    .btn-gold:hover{filter:brightness(1.05);background-position:100% 0}
+    .btn-outline{border:1px solid color-mix(in oklab, var(--gold) 45%, transparent);background:rgba(0,0,0,.35)}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in oklab, var(--gold) 35%, transparent);border-radius:999px;padding:6px 10px;background:rgba(0,0,0,.45);color:var(--gold-2);font-size:12px}
+    .card{border:1px solid rgba(200,160,79,.25);background:rgba(10,10,10,.55);border-radius:18px;box-shadow:var(--shadow)}
+    .section{padding:96px 0}
+    .title{font-size:38px;line-height:1.1;margin:0 0 10px}
+    .subtitle{color:var(--muted);margin:0}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(200,160,79,.35),transparent)}
+
+    /* Preloader */
+    #loader{position:fixed;inset:0;display:grid;place-items:center;background:var(--ink);z-index:80}
+    #loader .ring{height:64px;width:64px;border-radius:50%;border:4px solid rgba(200,160,79,.25);border-top-color:var(--gold);animation:spin 1s linear infinite}
+    #loader .logo{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#121212;background:var(--gold);width:44px;height:44px;border-radius:12px;margin:auto;box-shadow:0 8px 24px rgba(200,160,79,.35)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .fadeout{animation:fadeout .6s ease forwards}
+    @keyframes fadeout{to{opacity:0;visibility:hidden}}
+
+    /* Header */
+    header{position:fixed;inset-inline:0;top:0;z-index:50;border-bottom:1px solid rgba(200,160,79,.25);backdrop-filter:saturate(160%) blur(12px);background:rgba(10,10,10,.6)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .badge{display:inline-grid;place-items:center;height:36px;width:36px;border-radius:10px;background:var(--gold);color:#121212;font-weight:800}
+    .menu{display:flex;gap:24px;align-items:center}
+    .menu a{color:#d6d6d6;font-size:14px}
+    .menu a:hover{color:#fff}
+    .social a{color:var(--gold);opacity:.9}
+    .social a:hover{color:#fff}
+    .mobile-toggle{display:none}
+    @media(max-width:992px){ .mobile-toggle{display:inline-flex} }
+
+    /* Mobile menu */
+    #mobileMenu{display:none;border-top:1px solid rgba(200,160,79,.25);background:rgba(18,18,18,.95);backdrop-filter:blur(8px)}
+    #mobileMenu a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+
+    /* HERO Canvas 3D */
+    #hero{position:relative;height:92vh;overflow:hidden}
+    #hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #hero .overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.65),rgba(0,0,0,.35) 50%,rgba(0,0,0,.75));z-index:2}
+    #hero .content{position:relative;z-index:3;height:100%;display:grid;place-items:center;text-align:center;padding:0 24px}
+    #hero h1{font-size: clamp(36px, 6vw, 64px);margin:8px 0 8px;text-shadow:0 14px 40px rgba(0,0,0,.65)}
+    #hero p{max-width:760px;margin:0 auto 18px;color:#d9d9d9}
+    #carousel-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;z-index:3;display:flex;gap:8px}
+    #carousel-dots button{height:10px;width:10px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer}
+    #carousel-dots button.active{background:#fff}
+    .edge-glow{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:3}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(26px);filter:blur(8px)}
+    .reveal.in{opacity:1;transform:none;filter:none;transition:opacity .9s cubic-bezier(.17,.67,.27,1.02),transform .9s cubic-bezier(.17,.67,.27,1.02),filter .9s}
+
+    /* Búsqueda */
+    #busqueda form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    #busqueda input,#busqueda select{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f0f0f;color:#fff}
+    #busqueda button{grid-column:1/-1}
+    @media(max-width:992px){#busqueda form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#busqueda form{grid-template-columns:1fr}}
+
+    /* Servicios */
+    #servicios .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #servicios .card{padding:22px}
+    #servicios h3{color:var(--gold)}
+    @media(max-width:992px){#servicios .items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){#servicios .items{grid-template-columns:1fr}}
+
+    /* Portafolio */
+    #portafolio .track{display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+    #portafolio article{scroll-snap-align:start;min-width:320px;max-width:360px}
+    #portafolio img{height:190px;width:100%;object-fit:cover}
+
+    /* Proceso */
+    #proceso .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #proceso .step{padding:22px}
+    #proceso .num{font-weight:800;color:var(--gold);font-size:26px}
+    @media(max-width:992px){#proceso .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#proceso .steps{grid-template-columns:1fr}}
+
+    /* Equipo / Testimonios / Blog */
+    #equipo .grid,#testimonios .grid,#blog .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media(max-width:992px){#equipo .grid,#blog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:992px){#testimonios .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#equipo .grid,#blog .grid,#testimonios .grid{grid-template-columns:1fr}}
+    #equipo .card,#testimonios .card,#blog .card{padding:22px}
+
+    /* CTA */
+    #cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+    #cta .box{border:1px solid rgba(200,160,79,.35);background:linear-gradient(135deg,rgba(200,160,79,.08),rgba(255,255,255,.02));padding:26px;border-radius:24px;box-shadow:var(--shadow)}
+    #cta input,#cta select{padding:12px;border-radius:12px;border:1px solid rgba(200,160,79,.25);background:#0f0f0f;color:#fff}
+    @media(max-width:992px){#cta .wrap{grid-template-columns:1fr}}
+
+    /* Contacto */
+    #contacto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    #contacto form{display:grid;gap:12px}
+    #contacto input,#contacto select,#contacto textarea{padding:12px;border-radius:12px;border:1px solid rgba(200,160,79,.25);background:#0f0f0f;color:#fff}
+    #contacto textarea{min-height:120px}
+    @media(max-width:992px){#contacto .wrap{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(200,160,79,.25);background:#0b0b0b}
+    footer .cols{display:grid;grid-template-columns:1.3fr .7fr .7fr 1fr;gap:24px;padding:28px 0}
+    @media(max-width:992px){footer .cols{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){footer .cols{grid-template-columns:1fr}}
+    .social-circle{display:inline-grid;place-items:center;height:36px;width:36px;border-radius:50%;border:1px solid rgba(200,160,79,.45);color:var(--gold);transition:.25s ease}
+    .social-circle:hover{background:rgba(255,255,255,.06);color:#fff}
+
+    /* Botones fijos */
+    #cta-fixed{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+    #toTop{position:fixed;right:18px;bottom:18px;display:none;border:none}
+
+ 
+</style>
+<body>
+  <!-- Preloader -->
+  <div id="loader">
+    <div class="ring"></div>
+    <div class="logo">UV</div>
+    <p style="color:#cfcfcf;margin-top:12px;font-size:13px">Cargando experiencia premium…</p>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <span class="badge">UV</span>
+        <div>
+          <div style="font-weight:800;color:#fff;line-height:1">UV Asesorías</div>
+          <div style="font-size:11px;color:#cfcfcf;margin-top:-2px">Gestión Inmobiliaria — Puerto Montt</div>
+        </div>
+      </a>
+      <nav class="menu" aria-label="principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#busqueda">Búsqueda</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#testimonios">Clientes</a>
+        <a href="#blog">Blog</a>
+        <a href="#contacto" class="btn btn-gold" style="margin-left:6px">Agendar</a>
+      </nav>
+      <div class="menu social" aria-label="redes" style="gap:18px">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="facebook" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="social-circle"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-circle"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/56912345678" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-circle"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <button class="mobile-toggle btn btn-outline" id="menuBtn" aria-label="Abrir menú">☰</button>
+    </div>
+    <div id="mobileMenu" class="container">
+      <a href="#servicios">Servicios</a>
+      <a href="#busqueda">Búsqueda</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#testimonios">Clientes</a>
+      <a href="#blog">Blog</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Botonera fija -->
+  <div id="cta-fixed">
+    <a href="#contacto" class="btn btn-gold">Agendar</a>
+    <a href="https://wa.me/56912345678" class="btn btn-outline">WhatsApp</a>
+  </div>
+
+  <!-- HERO Canvas 3D interactivo -->
+  <section id="inicio"></section>
+  <section id="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="content container">
+      <div>
+        <span class="chip reveal">Asesoría local • Propiedades en Puerto Montt</span>
+        <h1 class="reveal" style="font-weight:800">UV Asesorías & Gestión Inmobiliaria — Puerto Montt</h1>
+        <p class="reveal">Especialistas en venta, arriendo y administración de propiedades en la zona costera y lacustre de la Región de Los Lagos. Conocimiento local y acompañamiento integral para propietarios e inversores.</p>
+        <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-gold" href="#contacto">Agendar Asesoría</a>
+          <a class="btn btn-outline" href="#servicios">Ver Servicios</a>
+        </div>
+      </div>
+    </div>
+    <div class="edge-glow"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BÚSQUEDA AVANZADA -->
+  <section id="busqueda" class="section">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:780px;margin:0 auto 24px">
+        <h2 class="title">Busca tu próxima propiedad</h2>
+        <p class="subtitle">Filtra por ciudad, tipo, operación y rango de precio.</p>
+      </div>
+      <form id="filtro" class="reveal">
+        <input name="ciudad" placeholder="Ciudad (ej. Las Condes)">
+        <select name="tipo">
+          <option value="">Tipo</option>
+          <option>Casa</option>
+          <option>Departamento</option>
+          <option>Oficina</option>
+          <option>Parcela</option>
+        </select>
+        <select name="operacion">
+          <option value="">Operación</option>
+          <option>Compra</option>
+          <option>Arriendo</option>
+        </select>
+        <input name="min" type="number" placeholder="Precio mín (UF)">
+        <input name="max" type="number" placeholder="Precio máx (UF)">
+        <button class="btn btn-gold" type="submit">Buscar</button>
+      </form>
+      <p id="resultadoFiltro" class="subtitle" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section" style="background:var(--ink-2)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px">
+        <h2 class="title">Servicios inmobiliarios integrales</h2>
+        <p class="subtitle">Soluciones 360° para propietarios, inversionistas y compradores.</p>
+      </div>
+      <div class="grid items">
+        <article class="card reveal">
+          <h3 style="margin:8px 0;color:var(--gold)">Compra y venta</h3>
+          <p style="color:#d8d8d8">Análisis comparativo (CMA), estrategia de precio y negociación.</p>
+          <ul style="color:var(--muted);font-size:14px;line-height:1.9">
+            <li>Home staging & fotografía</li>
+            <li>Marketing digital multicanal</li>
+            <li>Open house y visitas guiadas</li>
+          </ul>
+          <a href="#contacto" class="btn btn-gold">Solicitar asesoría</a>
+        </article>
+        <article class="card reveal">
+          <h3 style="margin:8px 0;color:var(--gold)">Administración de arriendo</h3>
+          <p style="color:#d8d8d8">Evaluación de arrendatarios, contratos, cobranza y mantenciones.</p>
+          <ul style="color:var(--muted);font-size:14px;line-height:1.9">
+            <li>Seguro de arriendo</li>
+            <li>Reporte mensual</li>
+            <li>Portal de propietarios</li>
+          </ul>
+          <a href="#contacto" class="btn btn-gold">Pedir administración</a>
+        </article>
+        <article class="card reveal">
+          <h3 style="margin:8px 0;color:var(--gold)">Inversión inmobiliaria</h3>
+          <p style="color:#d8d8d8">Oportunidades, proyecciones y financiamiento.</p>
+          <ul style="color:var(--muted);font-size:14px;line-height:1.9">
+            <li>Flujo de caja & cap rate</li>
+            <li>Due diligence legal</li>
+            <li>Optimización tributaria</li>
+          </ul>
+          <a href="#contacto" class="btn btn-gold">Explorar inversiones</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO -->
+  <section id="portafolio" class="section">
+    <div class="container">
+      <div class="reveal" style="display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div>
+          <h2 class="title">Propiedades destacadas</h2>
+          <p class="subtitle">Explora oportunidades curadas por nuestros expertos.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button id="prev" class="btn btn-outline" type="button">◀</button>
+          <button id="next" class="btn btn-outline" type="button">▶</button>
+        </div>
+      </div>
+      <div class="track" id="track">
+        <article class="card reveal" data-ciudad="Puerto Montt Centro" data-tipo="Departamento" data-operacion="Compra" data-precio="4200">
+          <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?q=80&w=1600&auto=format&fit=crop" alt="Departamento Puerto Montt Centro">
+          <div style="padding:16px">
+            <h3 style="margin:0 0 6px">Departamento céntrico — Puerto Montt</h3>
+            <p class="subtitle">2D • 1B • 65 m² • Vista a la ciudad</p>
+            <p style="color:var(--gold)">UF 4.200</p>
+            <a class="btn btn-outline" href="#contacto">Solicitar información</a>
+          </div>
+        </article>
+        <article class="card reveal" data-ciudad="Alerce" data-tipo="Casa" data-operacion="Compra" data-precio="9800">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop" alt="Casa Alerce">
+          <div style="padding:16px">
+            <h3 style="margin:0 0 6px">Casa familiar — Alerce</h3>
+            <p class="subtitle">4D • 3B • 180 m² • Jardín</p>
+            <p style="color:var(--gold)">UF 9.800</p>
+            <a class="btn btn-outline" href="#contacto">Agendar visita</a>
+          </div>
+        </article>
+        <article class="card reveal" data-ciudad="Puerto Varas" data-tipo="Departamento" data-operacion="Arriendo" data-precio="45">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1600&auto=format&fit=crop" alt="Departamento Puerto Varas">
+          <div style="padding:16px">
+            <h3 style="margin:0 0 6px">Departamento — Puerto Varas (cercano)</h3>
+            <p class="subtitle">1D • 1B • 50 m² • Amoblado</p>
+            <p style="color:var(--gold)">Arriendo: UF 45 / mes</p>
+            <a class="btn btn-outline" href="#contacto">Quiero saber más</a>
+          </div>
+        </article>
+        <article class="card reveal" data-ciudad="Caleta La Arena" data-tipo="Oficina" data-operacion="Arriendo" data-precio="28">
+          <img src="https://images.unsplash.com/photo-1505691723518-36a6228a4775?q=80&w=1600&auto=format&fit=crop" alt="Oficina Puerto Montt">
+          <div style="padding:16px">
+            <h3 style="margin:0 0 6px">Oficina / Local — Zona costera</h3>
+            <p class="subtitle">80 m² • Ubicación comercial</p>
+            <p style="color:var(--gold)">Arriendo: UF 28 / mes</p>
+            <a class="btn btn-outline" href="#contacto">Solicitar ficha</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="section" style="background:var(--ink-2)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px">
+        <h2 class="title">Nuestro proceso</h2>
+        <p class="subtitle">Una experiencia clara, ágil y centrada en tus objetivos.</p>
+      </div>
+      <div class="grid steps">
+        <div class="card reveal step"><div class="num">1</div><h3>Diagnóstico</h3><p class="subtitle">Reunión inicial y levantamiento de objetivos. Valorización y estrategia.</p></div>
+        <div class="card reveal step"><div class="num">2</div><h3>Plan & Marketing</h3><p class="subtitle">Producción audiovisual, publicación multicanal y segmentación.</p></div>
+        <div class="card reveal step"><div class="num">3</div><h3>Negociación</h3><p class="subtitle">Filtrado de interesados, ofertas y respaldo legal.</p></div>
+        <div class="card reveal step"><div class="num">4</div><h3>Cierre & Postventa</h3><p class="subtitle">Firma, escrituración y acompañamiento post-venta / post-arriendo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIADORES -->
+  <section class="section">
+    <div class="container grid" style="grid-template-columns:1.1fr .9fr;align-items:center">
+      <div class="reveal"><img class="card" style="border-radius:18px" src="imagen.jpg" alt="Firma de contrato"></div>
+      <div class="reveal">
+        <h2 class="title">¿Por qué elegir UV?</h2>
+        <ul style="list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px">
+          <li class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:start"><span class="chip">✓</span><div><strong>Transparencia total</strong><div class="subtitle">Reportes claros y seguimiento en línea 24/7.</div></div></li>
+          <li class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:start"><span class="chip">✓</span><div><strong>Datos que respaldan</strong><div class="subtitle">CMA, comparables y analítica de demanda.</div></div></li>
+          <li class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:start"><span class="chip">✓</span><div><strong>Red de aliados</strong><div class="subtitle">Abogados, bancos y aseguradoras para un cierre seguro.</div></div></li>
+          <li class="card" style="padding:14px 16px;display:flex;gap:12px;align-items:start"><span class="chip">✓</span><div><strong>Enfoque humano</strong><div class="subtitle">Te acompañamos de principio a fin, sin letra chica.</div></div></li>
+        </ul>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="#contacto">Comencemos</a>
+          <a class="btn btn-outline" href="#portafolio">Ver propiedades</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section" style="background:var(--ink-2)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px"><h2 class="title">Nuestro equipo</h2><p class="subtitle">Profesionales con experiencia en corretaje, finanzas y derecho.</p></div>
+      <div class="grid">
+        <div class="card reveal" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop" alt="Valentina" style="height:112px;width:112px;border-radius:50%;margin:14px auto;object-fit:cover">
+          <h3>Valentina Ugarte</h3><p class="subtitle">Directora Comercial</p>
+        </div>
+        <div class="card reveal" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=600&auto=format&fit=crop" alt="Ignacio" style="height:112px;width:112px;border-radius:50%;margin:14px auto;object-fit:cover">
+          <h3>Ignacio Vera</h3><p class="subtitle">Broker Hipotecario</p>
+        </div>
+        <div class="card reveal" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1544725176-7c40e5a2c9f9?q=80&w=600&auto=format&fit=crop" alt="Camila" style="height:112px;width:112px;border-radius:50%;margin:14px auto;object-fit:cover">
+          <h3>Camila Reyes</h3><p class="subtitle">Abogada</p>
+        </div>
+        <div class="card reveal" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1547425260-5426f80b10c7?q=80&w=600&auto=format&fit=crop" alt="Tomás" style="height:112px;width:112px;border-radius:50%;margin:14px auto;object-fit:cover">
+          <h3>Tomás Vidal</h3><p class="subtitle">Tasador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="section">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px"><h2 class="title">Clientes que nos recomiendan</h2><p class="subtitle">Historias reales, resultados medibles.</p></div>
+      <div class="grid">
+        <figure class="card reveal"><blockquote>“Vendimos en 21 días al precio esperado. La comunicación fue impecable.”</blockquote><figcaption class="subtitle" style="margin-top:8px;color:var(--gold)">Daniela P. • Las Condes</figcaption></figure>
+        <figure class="card reveal"><blockquote>“Como inversionista, agradezco el análisis y la postventa. Cero sorpresas.”</blockquote><figcaption class="subtitle" style="margin-top:8px;color:var(--gold)">Marcelo G. • Ñuñoa</figcaption></figure>
+        <figure class="card reveal"><blockquote>“Administran mi propiedad hace 2 años; siempre al día y con reportes claros.”</blockquote><figcaption class="subtitle" style="margin-top:8px;color:var(--gold)">Carolina R. • Providencia</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="section" style="background:var(--ink-2)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px"><h2 class="title">Guías y recursos</h2><p class="subtitle">Contenido educativo para ayudarte a decidir mejor.</p></div>
+      <div class="grid">
+        <article class="card reveal"><h3 style="color:var(--gold)">Cómo fijar el precio correcto</h3><p class="subtitle">Estrategias de pricing que maximizan el valor sin perder tiempo.</p><a class="btn btn-outline" href="#">Leer más →</a></article>
+        <article class="card reveal"><h3 style="color:var(--gold)">Checklist de venta segura</h3><p class="subtitle">Documentos, pasos y tiempos para evitar retrasos.</p><a class="btn btn-outline" href="#">Leer más →</a></article>
+        <article class="card reveal"><h3 style="color:var(--gold)">Invertir en arriendo: ¿vale la pena?</h3><p class="subtitle">Señales del mercado y cálculos básicos de rentabilidad.</p><a class="btn btn-outline" href="#">Leer más →</a></article>
+        <article class="card reveal"><h3 style="color:var(--gold)">Tasación profesional</h3><p class="subtitle">Cómo valorizar con precisión para vender más rápido.</p><a class="btn btn-outline" href="#">Leer más →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="section">
+    <div class="container">
+      <div class="wrap">
+        <div class="box reveal">
+          <h2 class="title">¿Listo para una decisión inteligente?</h2>
+          <p class="subtitle">Agenda una asesoría y recibe un diagnóstico inicial con acciones concretas.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+            <a class="btn btn-gold" href="#contacto">Agendar ahora</a>
+            <a class="btn btn-outline" href="https://wa.me/56912345678">Escríbenos</a>
+          </div>
+        </div>
+        <form class="box reveal" action="#contacto">
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <input placeholder="Nombre" required>
+            <input type="email" placeholder="Email" required>
+          </div>
+          <input placeholder="Teléfono">
+          <select>
+            <option>Quiero vender</option>
+            <option>Quiero comprar</option>
+            <option>Quiero arrendar / administrar</option>
+            <option>Otro</option>
+          </select>
+          <button class="btn btn-gold" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section" style="background:var(--ink-2)">
+    <div class="container">
+      <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 24px"><h2 class="title">Contacto</h2><p class="subtitle">Conversemos tu proyecto. Responderemos a la brevedad.</p></div>
+      <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+        <form id="formContacto" class="card reveal" style="padding:18px">
+          <input name="nombre" placeholder="Nombre" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="telefono" placeholder="Teléfono (opcional)">
+          <select name="interes">
+            <option>Comprar</option>
+            <option>Vender</option>
+            <option>Arrendar / Administrar</option>
+            <option>Tasación</option>
+            <option>Otro</option>
+          </select>
+          <textarea name="mensaje" placeholder="Cuéntanos sobre tu necesidad" required></textarea>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-gold" type="submit">Enviar consulta</button>
+            <a class="btn btn-outline" href="https://wa.me/56912345678">WhatsApp</a>
+          </div>
+          <p id="estadoForm" class="subtitle" style="display:none"></p>
+        </form>
+        <div class="card reveal" style="padding:18px">
+          <h3 style="margin:0 0 6px">Nuestra oficina</h3>
+          <p class="subtitle">Calle 21 de Mayo 456, Puerto Montt, Región de Los Lagos</p>
+          <div style="height:240px;overflow:hidden;border-radius:14px;margin-top:10px"><img style="height:100%;width:100%;object-fit:cover" src="https://images.unsplash.com/photo-1500177461281-4a5a7f0b6f9b?q=80&w=1600&auto=format&fit=crop" alt="Mapa Puerto Montt"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:14px">
+            <a href="tel:+56965432100">📞 +56 9 6543 2100</a>
+            <a href="mailto:contacto@uv-puertomontt.cl">✉️ contacto@uv-puertomontt.cl</a>
+          </div>
+          <div class="subtitle" style="margin-top:8px">Horario: Lun–Vie 9:00–18:00</div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+        <a href="https://wwwfacebook.com" target="_blank" rel="noopener" aria-label="facebook" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="social-circle"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-circle"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/56912345678" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-circle"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container cols">
+      <div>
+        <div class="brand"><span class="badge">UV</span><div><div style="font-weight:800;color:#fff;line-height:1">UV Asesorías</div><div style="font-size:11px;color:#cfcfcf;margin-top:-2px">Gestión Inmobiliaria — Puerto Montt</div></div></div>
+        <p class="subtitle" style="margin-top:10px">Decisiones inmobiliarias respaldadas por datos y experiencia.</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="facebook" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="social-circle"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-circle"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/56912345678" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-circle"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <ul class="subtitle" style="list-style:none;padding:0;display:grid;gap:8px;margin-top:10px">
+          <li><a href="#servicios">Compra/Venta</a></li>
+          <li><a href="#servicios">Administración</a></li>
+          <li><a href="#servicios">Inversión</a></li>
+          <li><a href="#servicios">Tasaciones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul class="subtitle" style="list-style:none;padding:0;display:grid;gap:8px;margin-top:10px">
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#testimonios">Clientes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Suscríbete</h4>
+        <form style="display:flex;gap:8px;margin-top:10px">
+          <input type="email" placeholder="Tu email" required style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(200,160,79,.25);background:#0f0f0f;color:#fff">
+          <button class="btn btn-gold" type="submit">OK</button>
+        </form>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="container" style="text-align:center;color:#a8a8a8;font-size:13px;padding:16px 0">© <span id="year"></span> UV Asesorías y Gestión Inmobiliaria. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Botón subir -->
+  <button class="btn btn-gold" id="toTop" aria-label="Volver arriba">↑</button>
+
+
+<script src="script.js"></script>
+</body>
+</html>
